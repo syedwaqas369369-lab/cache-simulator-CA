@@ -1,0 +1,34 @@
+workload_name,algorithm,input_size,total_memory_accesses,cache_capacity,block_size,cache_organization,associativity,replacement_policy,cache_hits,cache_misses,hit_rate,miss_rate
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Quick Sort,128,2736,1024,32,Set Associative,4,LRU,2720,16,99.42,0.58
+Sorting Algorithms,Merge Sort,128,4325,256,32,Set Associative,4,LRU,4169,156,96.39,3.61
+Sorting Algorithms,Merge Sort,128,4325,512,32,Set Associative,4,LRU,4230,95,97.8,2.2
+Sorting Algorithms,Merge Sort,128,4325,2048,32,Set Associative,4,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,16,Set Associative,4,LRU,4261,64,98.52,1.48
+Sorting Algorithms,Merge Sort,128,4325,1024,64,Set Associative,4,LRU,4309,16,99.63,0.37
+Sorting Algorithms,Merge Sort,128,4325,1024,128,Set Associative,4,LRU,4317,8,99.82,0.18
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Direct Mapped,1,Fixed (N/A),1469,2856,33.97,66.03
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,2,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,8,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Fully Associative,32,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,FIFO,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,Random,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,256,16,Set Associative,4,FIFO,4005,320,92.6,7.4
+Sorting Algorithms,Quick Sort,128,2736,256,16,Set Associative,4,FIFO,2668,68,97.51,2.49
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,256,16,Set Associative,2,FIFO,1734,107,94.19,5.81
+Sorting Algorithms,Merge Sort,64,1841,1024,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,2048,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,32,Set Associative,2,FIFO,1825,16,99.13,0.87
+Sorting Algorithms,Merge Sort,64,1841,512,64,Set Associative,2,FIFO,1833,8,99.57,0.43
+Sorting Algorithms,Merge Sort,64,1841,1024,128,Set Associative,2,FIFO,1837,4,99.78,0.22
+Sorting Algorithms,Merge Sort,64,1841,512,16,Direct Mapped,1,Fixed (N/A),657,1184,35.69,64.31
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,8,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Fully Associative,32,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,LRU,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,Random,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,128,4325,512,16,Set Associative,2,FIFO,4120,205,95.26,4.74
+Sorting Algorithms,Quick Sort,128,2736,512,16,Set Associative,2,FIFO,2704,32,98.83,1.17
+Sorting Algorithms,Quick Sort,64,1263,1024,32,Set Associative,4,FIFO,1255,8,99.37,0.63
+Sorting Algorithms,Quick Sort,128,2736,1024,32,Set Associative,4,FIFO,2720,16,99.42,0.58

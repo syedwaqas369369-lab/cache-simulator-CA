@@ -1,0 +1,110 @@
+workload_name,algorithm,input_size,total_memory_accesses,cache_capacity,block_size,cache_organization,associativity,replacement_policy,cache_hits,cache_misses,hit_rate,miss_rate
+Matrix Multiplication,IJK,16x16,8448,1024,32,Set Associative,4,LRU,6932,1516,82.05,17.95
+Matrix Multiplication,IKJ,16x16,12544,1024,32,Set Associative,4,LRU,12211,333,97.35,2.65
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Quick Sort,128,2736,1024,32,Set Associative,4,LRU,2720,16,99.42,0.58
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,LRU,480,33,93.57,6.43
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,LRU,512,513,49.95,50.05
+Matrix Multiplication,IJK,16x16,8448,256,32,Set Associative,4,LRU,3808,4640,45.08,54.92
+Matrix Multiplication,IJK,16x16,8448,512,32,Set Associative,4,LRU,3808,4640,45.08,54.92
+Matrix Multiplication,IJK,16x16,8448,2048,32,Set Associative,4,LRU,8352,96,98.86,1.14
+Matrix Multiplication,IJK,16x16,8448,1024,16,Set Associative,4,LRU,6604,1844,78.17,21.83
+Matrix Multiplication,IJK,16x16,8448,1024,64,Set Associative,4,LRU,7080,1368,83.81,16.19
+Matrix Multiplication,IJK,16x16,8448,1024,128,Set Associative,4,LRU,7128,1320,84.38,15.62
+Matrix Multiplication,IJK,16x16,8448,1024,32,Direct Mapped,1,Fixed (N/A),7484,964,88.59,11.41
+Matrix Multiplication,IJK,16x16,8448,1024,32,Set Associative,2,LRU,7320,1128,86.65,13.35
+Matrix Multiplication,IJK,16x16,8448,1024,32,Set Associative,8,LRU,5856,2592,69.32,30.68
+Matrix Multiplication,IJK,16x16,8448,1024,32,Fully Associative,32,LRU,7872,576,93.18,6.82
+Matrix Multiplication,IJK,16x16,8448,1024,32,Set Associative,4,FIFO,6740,1708,79.78,20.22
+Matrix Multiplication,IJK,16x16,8448,1024,32,Set Associative,4,Random,7202,1246,85.25,14.75
+Sorting Algorithms,Merge Sort,128,4325,256,32,Set Associative,4,LRU,4169,156,96.39,3.61
+Sorting Algorithms,Merge Sort,128,4325,512,32,Set Associative,4,LRU,4230,95,97.8,2.2
+Sorting Algorithms,Merge Sort,128,4325,2048,32,Set Associative,4,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,16,Set Associative,4,LRU,4261,64,98.52,1.48
+Sorting Algorithms,Merge Sort,128,4325,1024,64,Set Associative,4,LRU,4309,16,99.63,0.37
+Sorting Algorithms,Merge Sort,128,4325,1024,128,Set Associative,4,LRU,4317,8,99.82,0.18
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Direct Mapped,1,Fixed (N/A),1469,2856,33.97,66.03
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,2,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,8,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Fully Associative,32,LRU,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,FIFO,4293,32,99.26,0.74
+Sorting Algorithms,Merge Sort,128,4325,1024,32,Set Associative,4,Random,4293,32,99.26,0.74
+Array vs Linked List,Linked List Traversal,256,1025,256,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,512,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,2048,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,16,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,64,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,128,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Direct Mapped,1,Fixed (N/A),512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,2,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,8,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Fully Associative,32,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,FIFO,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,Random,512,513,49.95,50.05
+Matrix Multiplication,IKJ,8x8,1600,256,16,Set Associative,4,FIFO,1469,131,91.81,8.19
+Matrix Multiplication,IKJ,8x8,1600,512,16,Set Associative,4,FIFO,1538,62,96.12,3.88
+Matrix Multiplication,IKJ,8x8,1600,1024,16,Set Associative,4,FIFO,1552,48,97.0,3.0
+Matrix Multiplication,IKJ,8x8,1600,2048,16,Set Associative,4,FIFO,1552,48,97.0,3.0
+Matrix Multiplication,IKJ,8x8,1600,256,32,Set Associative,4,FIFO,1507,93,94.19,5.81
+Matrix Multiplication,IKJ,8x8,1600,512,64,Set Associative,4,FIFO,1585,15,99.06,0.94
+Matrix Multiplication,IKJ,8x8,1600,1024,128,Set Associative,4,FIFO,1594,6,99.62,0.38
+Matrix Multiplication,IKJ,8x8,1600,256,16,Direct Mapped,1,Fixed (N/A),1317,283,82.31,17.69
+Matrix Multiplication,IKJ,8x8,1600,256,16,Set Associative,2,FIFO,1470,130,91.88,8.12
+Matrix Multiplication,IKJ,8x8,1600,256,16,Set Associative,8,FIFO,1432,168,89.5,10.5
+Matrix Multiplication,IKJ,8x8,1600,256,16,Fully Associative,16,FIFO,1424,176,89.0,11.0
+Matrix Multiplication,IKJ,8x8,1600,256,16,Set Associative,4,LRU,1443,157,90.19,9.81
+Matrix Multiplication,IKJ,8x8,1600,256,16,Set Associative,4,Random,1447,153,90.44,9.56
+Matrix Multiplication,IJK,16x16,8448,256,16,Set Associative,4,FIFO,3744,4704,44.32,55.68
+Matrix Multiplication,IKJ,16x16,12544,256,16,Set Associative,4,FIFO,11072,1472,88.27,11.73
+Sorting Algorithms,Merge Sort,128,4325,256,16,Set Associative,4,FIFO,4005,320,92.6,7.4
+Sorting Algorithms,Quick Sort,128,2736,256,16,Set Associative,4,FIFO,2668,68,97.51,2.49
+Array vs Linked List,Array Traversal,256,513,256,16,Set Associative,4,FIFO,384,129,74.85,25.15
+Array vs Linked List,Linked List Traversal,256,1025,256,16,Set Associative,4,FIFO,512,513,49.95,50.05
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,256,16,Set Associative,2,FIFO,1734,107,94.19,5.81
+Sorting Algorithms,Merge Sort,64,1841,1024,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,2048,16,Set Associative,2,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,32,Set Associative,2,FIFO,1825,16,99.13,0.87
+Sorting Algorithms,Merge Sort,64,1841,512,64,Set Associative,2,FIFO,1833,8,99.57,0.43
+Sorting Algorithms,Merge Sort,64,1841,1024,128,Set Associative,2,FIFO,1837,4,99.78,0.22
+Sorting Algorithms,Merge Sort,64,1841,512,16,Direct Mapped,1,Fixed (N/A),657,1184,35.69,64.31
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,8,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Fully Associative,32,FIFO,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,LRU,1809,32,98.26,1.74
+Sorting Algorithms,Merge Sort,64,1841,512,16,Set Associative,4,Random,1809,32,98.26,1.74
+Matrix Multiplication,IJK,16x16,8448,512,16,Set Associative,2,FIFO,3748,4700,44.37,55.63
+Matrix Multiplication,IKJ,16x16,12544,512,16,Set Associative,2,FIFO,11192,1352,89.22,10.78
+Sorting Algorithms,Merge Sort,128,4325,512,16,Set Associative,2,FIFO,4120,205,95.26,4.74
+Sorting Algorithms,Quick Sort,128,2736,512,16,Set Associative,2,FIFO,2704,32,98.83,1.17
+Array vs Linked List,Array Traversal,256,513,512,16,Set Associative,2,FIFO,384,129,74.85,25.15
+Array vs Linked List,Linked List Traversal,256,1025,512,16,Set Associative,2,FIFO,512,513,49.95,50.05
+Matrix Multiplication,IJK,8x8,1088,1024,32,Set Associative,4,FIFO,1064,24,97.79,2.21
+Sorting Algorithms,Quick Sort,64,1263,1024,32,Set Associative,4,FIFO,1255,8,99.37,0.63
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,256,32,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,512,32,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,2048,32,Set Associative,4,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,16,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,1024,64,Set Associative,4,FIFO,496,17,96.69,3.31
+Array vs Linked List,Array Traversal,256,513,1024,128,Set Associative,4,FIFO,504,9,98.25,1.75
+Array vs Linked List,Array Traversal,256,513,1024,32,Direct Mapped,1,Fixed (N/A),480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,2,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,8,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Fully Associative,32,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,Random,480,33,93.57,6.43
+Matrix Multiplication,IKJ,16x16,12544,1024,32,Set Associative,4,FIFO,12253,291,97.68,2.32
+Sorting Algorithms,Quick Sort,128,2736,1024,32,Set Associative,4,FIFO,2720,16,99.42,0.58
+Array vs Linked List,Array Traversal,512,1025,1024,32,Set Associative,4,FIFO,896,129,87.41,12.59
+Matrix Multiplication,IJK,8x8,1088,1024,32,Set Associative,4,LRU,1064,24,97.79,2.21
+Matrix Multiplication,IJK,8x8,1088,256,32,Set Associative,4,LRU,728,360,66.91,33.09
+Matrix Multiplication,IJK,8x8,1088,512,32,Set Associative,4,LRU,1064,24,97.79,2.21
+Matrix Multiplication,IJK,8x8,1088,2048,32,Set Associative,4,LRU,1064,24,97.79,2.21
+Matrix Multiplication,IJK,8x8,1088,1024,16,Set Associative,4,LRU,1040,48,95.59,4.41
+Matrix Multiplication,IJK,8x8,1088,1024,64,Set Associative,4,LRU,1076,12,98.9,1.1
+Matrix Multiplication,IJK,8x8,1088,1024,128,Set Associative,4,LRU,1082,6,99.45,0.55
+Matrix Multiplication,IJK,8x8,1088,1024,32,Direct Mapped,1,Fixed (N/A),826,262,75.92,24.08
+Matrix Multiplication,IJK,8x8,1088,1024,32,Set Associative,2,LRU,938,150,86.21,13.79
+Matrix Multiplication,IJK,8x8,1088,1024,32,Set Associative,8,LRU,1064,24,97.79,2.21
+Matrix Multiplication,IJK,8x8,1088,1024,32,Fully Associative,32,LRU,1064,24,97.79,2.21
+Matrix Multiplication,IJK,8x8,1088,1024,32,Set Associative,4,Random,1064,24,97.79,2.21

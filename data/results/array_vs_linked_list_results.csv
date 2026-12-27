@@ -1,0 +1,32 @@
+workload_name,algorithm,input_size,total_memory_accesses,cache_capacity,block_size,cache_organization,associativity,replacement_policy,cache_hits,cache_misses,hit_rate,miss_rate
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,LRU,480,33,93.57,6.43
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,256,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,512,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,2048,32,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,16,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,64,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,128,Set Associative,4,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Direct Mapped,1,Fixed (N/A),512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,2,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,8,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Fully Associative,32,LRU,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,FIFO,512,513,49.95,50.05
+Array vs Linked List,Linked List Traversal,256,1025,1024,32,Set Associative,4,Random,512,513,49.95,50.05
+Array vs Linked List,Array Traversal,256,513,256,16,Set Associative,4,FIFO,384,129,74.85,25.15
+Array vs Linked List,Linked List Traversal,256,1025,256,16,Set Associative,4,FIFO,512,513,49.95,50.05
+Array vs Linked List,Array Traversal,256,513,512,16,Set Associative,2,FIFO,384,129,74.85,25.15
+Array vs Linked List,Linked List Traversal,256,1025,512,16,Set Associative,2,FIFO,512,513,49.95,50.05
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,256,32,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,512,32,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,2048,32,Set Associative,4,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,16,Set Associative,4,FIFO,448,65,87.33,12.67
+Array vs Linked List,Array Traversal,256,513,1024,64,Set Associative,4,FIFO,496,17,96.69,3.31
+Array vs Linked List,Array Traversal,256,513,1024,128,Set Associative,4,FIFO,504,9,98.25,1.75
+Array vs Linked List,Array Traversal,256,513,1024,32,Direct Mapped,1,Fixed (N/A),480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,2,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,8,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Fully Associative,32,FIFO,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,256,513,1024,32,Set Associative,4,Random,480,33,93.57,6.43
+Array vs Linked List,Array Traversal,512,1025,1024,32,Set Associative,4,FIFO,896,129,87.41,12.59

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CACHE LAB — Configurable Cache Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- A. Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">CL</div>
+        <div>
+          <h1>CACHE LAB</h1>
+          <p class="subtitle">Configurable Cache Simulator</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+        <a href="/download/csv/all_experiments.csv" class="btn btn-ghost btn-sm" id="headerExportBtn">Export All CSV</a>
+      </div>
+    </header>
+
+    <!-- Alert Banner -->
+    <div id="alertBanner" class="alert hidden" role="alert"></div>
+
+    <!-- B & C. Configuration + Workload + Controls -->
+    <section class="controls-grid">
+      <!-- Cache Configuration -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Cache Configuration</h2>
+          <span class="badge" id="geometryBadge">32-bit Byte-Addressed</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="orgSelect">Organization</label>
+            <select id="orgSelect">
+              <option value="Direct Mapped">Direct Mapped</option>
+              <option value="Set Associative" selected>Set Associative</option>
+              <option value="Fully Associative">Fully Associative</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="capacitySelect">Cache Capacity</label>
+            <select id="capacitySelect">
+              <option value="256">256 B</option>
+              <option value="512">512 B</option>
+              <option value="1024" selected>1024 B (1 KB)</option>
+              <option value="2048">2048 B (2 KB)</option>
+              <option value="4096">4096 B (4 KB)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="blockSizeSelect">Block Size</label>
+            <select id="blockSizeSelect">
+              <option value="16">16 B</option>
+              <option value="32" selected>32 B</option>
+              <option value="64">64 B</option>
+              <option value="128">128 B</option>
+            </select>
+          </div>
+          <div class="field" id="assocField">
+            <label for="assocSelect">Associativity</label>
+            <select id="assocSelect">
+              <option value="2">2-Way</option>
+              <option value="4" selected>4-Way</option>
+              <option value="8">8-Way</option>
+            </select>
+          </div>
+          <div class="field" id="policyField">
+            <label for="policySelect">Replacement Policy</label>
+            <select id="policySelect">
+              <option value="LRU" selected>LRU (Least Recently Used)</option>
+              <option value="FIFO">FIFO (First-In, First-Out)</option>
+              <option value="Random">Random Replacement</option>
+            </select>
+          </div>
+        </div>
+        <div class="addr-decomp" id="addrDecomp">
+          <span class="decomp-label">32-bit Address Split:</span>
+          <span class="decomp-pill tag-pill" id="tagBitsPill">Tag: 24 bits</span>
+          <span class="decomp-pill idx-pill" id="indexBitsPill">Index: 3 bits</span>
+          <span class="decomp-pill off-pill" id="offsetBitsPill">Offset: 5 bits</span>
+          <span class="decomp-meta" id="setsWaysPill">8 Sets × 4 Ways (32 Blocks)</span>
+        </div>
+      </div>
+
+      <!-- Workload Selection & Simulation Controls -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Workload &amp; Controls</h2>
+          <span class="badge badge-cyan" id="traceActiveBadge">No Trace Loaded</span>
+        </div>
+        <div class="form-grid form-grid-3">
+          <div class="field">
+            <label for="workloadSelect">Workload</label>
+            <select id="workloadSelect">
+              <option value="Matrix Multiplication">Matrix Multiplication</option>
+              <option value="Sorting Algorithms">Sorting Algorithms</option>
+              <option value="Array vs Linked List">Array vs Linked List</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="algoSelect">Algorithm / Layout</label>
+            <select id="algoSelect"></select>
+          </div>
+          <div class="field">
+            <label for="sizeSelect">Input Size</label>
+            <select id="sizeSelect"></select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="btnGenerateTrace">Generate Trace</button>
+          <button class="btn btn-primary" id="btnRunSim">Run Simulation</button>
+          <button class="btn btn-cyan" id="btnCompare">Compare Configurations</button>
+          <button class="btn btn-ghost" id="btnReset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Results Dashboard (5 KPI Stat Cards) -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Total Accesses</span>
+        <strong class="stat-value" id="statTotal">—</strong>
+        <span class="stat-sub" id="statRW">Reads: — · Writes: —</span>
+      </div>
+      <div class="stat-card stat-hit">
+        <span class="stat-label">Cache Hits</span>
+        <strong class="stat-value" id="statHits">—</strong>
+        <span class="stat-sub">Served from cache</span>
+      </div>
+      <div class="stat-card stat-miss">
+        <span class="stat-label">Cache Misses</span>
+        <strong class="stat-value" id="statMisses">—</strong>
+        <span class="stat-sub" id="statEvictions">Evictions: —</span>
+      </div>
+      <div class="stat-card stat-cyan">
+        <span class="stat-label">Hit Rate</span>
+        <strong class="stat-value" id="statHitRate">—</strong>
+        <span class="stat-sub">Hits / Total × 100</span>
+      </div>
+      <div class="stat-card stat-amber">
+        <span class="stat-label">Miss Rate</span>
+        <strong class="stat-value" id="statMissRate">—</strong>
+        <span class="stat-sub">Misses / Total × 100</span>
+      </div>
+    </section>
+
+    <!-- F & H. Cache Visualization + Trace Viewer -->
+    <section class="workspace-grid">
+      <!-- Cache Visualization -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Cache Visualization</h2>
+          <div class="step-controls">
+            <button class="btn btn-xs btn-secondary" id="btnStepBack" disabled>◀ Prev</button>
+            <span class="step-counter" id="stepCounter">Step 0 / 0</span>
+            <button class="btn btn-xs btn-secondary" id="btnStepNext" disabled>Next ▶</button>
+            <button class="btn btn-xs btn-cyan" id="btnStepPlay" disabled>Auto Play</button>
+          </div>
+        </div>
+        <div class="step-info-bar" id="stepInfoBar">
+          Run a simulation to inspect cache sets, block tags, valid bits, and step-by-step hit/miss events.
+        </div>
+        <div class="cache-grid-wrap" id="cacheGridWrap">
+          <div class="empty-state">No simulation data yet. Click <strong>Run Simulation</strong> to populate cache sets.</div>
+        </div>
+      </div>
+
+      <!-- Trace Viewer -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Memory Trace Viewer</h2>
+          <a href="#" class="btn btn-xs btn-secondary disabled" id="btnDownloadTrace">Download .txt</a>
+        </div>
+        <div class="trace-meta-bar" id="traceMetaBar">
+          <span>Trace Length: <strong id="traceLenVal">—</strong></span>
+          <span>Element Size: <strong id="traceElemVal">—</strong></span>
+        </div>
+        <div class="trace-table-wrap">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Op</th>
+                <th>Hex Address</th>
+              </tr>
+            </thead>
+            <tbody id="traceTableBody">
+              <tr><td colspan="3" class="empty-cell">Click <strong>Generate Trace</strong> or <strong>Run Simulation</strong> to view hex addresses.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- G & I. Performance Analysis + Charts + Export -->
+    <section class="card analysis-section">
+      <div class="card-header">
+        <h2>Performance Analysis &amp; Experimental Comparison</h2>
+        <div class="export-pills" id="csvExportPills">
+          <a href="/download/csv/matrix_multiplication_results.csv" class="pill-link">Matrix CSV</a>
+          <a href="/download/csv/sorting_algorithms_results.csv" class="pill-link">Sorting CSV</a>
+          <a href="/download/csv/array_vs_linked_list_results.csv" class="pill-link">Traversal CSV</a>
+          <a href="/download/csv/all_experiments.csv" class="pill-link pill-link-primary">All Experiments CSV</a>
+        </div>
+      </div>
+
+      <div id="insightBox" class="insight-box hidden"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Capacity Sweep (Hit vs Miss Rate)</h3>
+          <div class="chart-box"><canvas id="capacityChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Block Size Sweep</h3>
+          <div class="chart-box"><canvas id="blockSizeChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Associativity &amp; Replacement Policy</h3>
+          <div class="chart-box"><canvas id="assocPolicyChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Workload Comparison (Hit Rate %)</h3>
+          <div class="chart-box"><canvas id="workloadChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Algorithm</th>
+              <th>Size</th>
+              <th>Capacity</th>
+              <th>Block</th>
+              <th>Organization</th>
+              <th>Assoc</th>
+              <th>Policy</th>
+              <th>Accesses</th>
+              <th>Hits</th>
+              <th>Misses</th>
+              <th>Hit Rate</th>
+              <th>Miss Rate</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody">
+            <tr><td colspan="13" class="empty-cell">Click <strong>Compare Configurations</strong> to execute real multi-configuration sweeps and populate this table and all charts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.WORKLOAD_CATALOG = {{ workload_catalog | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
